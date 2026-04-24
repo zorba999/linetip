@@ -1,0 +1,18 @@
+[package]
+name = "linetip"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+async-graphql = { version = "7.0.0", default-features = false }
+async-trait = "0.1"
+linera-sdk = "0.13.0"
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+linera-sdk = { version = "0.13.0", features = ["test"] }
+webassembly-test = "0.1"

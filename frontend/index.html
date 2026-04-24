@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LineTip ☕</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 36px;
+      width: 100%;
+      max-width: 480px;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    .subtitle { color: #888; font-size: 14px; margin-bottom: 28px; }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat {
+      flex: 1;
+      background: #111;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-value { font-size: 22px; font-weight: 700; color: #7c6af7; }
+    .stat-label { font-size: 12px; color: #666; margin-top: 2px; }
+
+    label { display: block; font-size: 13px; color: #999; margin-bottom: 6px; }
+
+    input, textarea {
+      width: 100%;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      color: #f0f0f0;
+      font-size: 15px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus { border-color: #7c6af7; }
+    textarea { resize: none; height: 80px; }
+
+    button {
+      width: 100%;
+      background: #7c6af7;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #6a59e0; }
+    button:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 20px;
+      color: #7c6af7;
+    }
+
+    .tips-section { margin-top: 28px; }
+    .tips-title { font-size: 14px; color: #888; margin-bottom: 12px; }
+
+    .tip-item {
+      background: #111;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tip-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .tip-from { color: #7c6af7; font-family: monospace; }
+    .tip-amount { color: #4ade80; font-weight: 700; }
+    .tip-message { font-size: 13px; color: #aaa; }
+
+    .empty { color: #444; font-size: 13px; text-align: center; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LineTip ☕</h1>
+    <p class="subtitle" id="owner-display">Loading...</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" id="total-received">—</div>
+        <div class="stat-label">Total Received</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="tip-count">—</div>
+        <div class="stat-label">Tips</div>
+      </div>
+    </div>
+
+    <label>Amount (LIN)</label>
+    <input type="number" id="amount" placeholder="e.g. 1.5" min="0.01" step="0.01" />
+
+    <label>Message (optional)</label>
+    <textarea id="message" placeholder="Keep it up! 🚀"></textarea>
+
+    <button id="tip-btn" onclick="sendTip()">Send Tip ☕</button>
+    <div id="status"></div>
+
+    <div class="tips-section">
+      <div class="tips-title">Recent Tips</div>
+      <div id="tips-list"><div class="empty">No tips yet — be the first!</div></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
